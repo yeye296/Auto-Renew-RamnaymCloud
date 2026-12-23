@@ -716,7 +716,7 @@ def main():
     log("启动 RamnaymCloud 自动续期")
     log("服务 ID:", SERVICE_ID)
 
-    kwargs=dict(uc=True,headless=False,agent="desktop",locale_code="zh-CN",chromium_arg="--no-sandbox,--disable-dev-shm-usage,--disable-gpu")
+    kwargs=dict(uc=True,ad_block_on=True,headless=False,agent="desktop",locale_code="zh-CN",chromium_arg="--no-sandbox,--disable-dev-shm-usage,--disable-gpu")
     if os.environ.get("IS_PROXY","false").lower()=="true":
         kwargs["proxy"]=os.environ.get("PROXY_SERVER","").strip() or "socks5://127.0.0.1:1080"
         log("挂载代理:",kwargs["proxy"])
